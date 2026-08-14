@@ -1,0 +1,31 @@
+variable,description,type,unit_or_encoding,role
+Result,Complete postoperative success,binary,"0 = No; 1 = Yes",outcome
+AGE,Age at diagnosis,integer,years,candidate predictor
+Gender,Sex,binary,"0 = Female; 1 = Male",candidate predictor
+BMI,Body mass index,continuous,kg/m^2,candidate predictor
+SBP,Systolic blood pressure,integer,mmHg,candidate predictor
+DBP,Diastolic blood pressure,integer,mmHg,candidate predictor
+ALDO,Aldosterone,continuous,"study laboratory unit; confirm against final Table 1",candidate predictor
+A18OHB,18-hydroxycorticosterone,continuous,"LC-MS/MS assay unit; confirm against final Table 1",candidate predictor
+A18OH11DOX,18-hydroxy-11-deoxycorticosterone,continuous,"LC-MS/MS assay unit; confirm against final Table 1",selected predictor
+Corticosterone,Corticosterone,continuous,"LC-MS/MS assay unit; confirm against final Table 1",candidate predictor
+Deoxycorticosterone,Deoxycorticosterone,continuous,"LC-MS/MS assay unit; confirm against final Table 1",candidate predictor
+A17OHP,17-hydroxyprogesterone,continuous,"LC-MS/MS assay unit; confirm against final Table 1",candidate predictor
+Deoxycortisol,11-deoxycortisol,continuous,"LC-MS/MS assay unit; confirm against final Table 1",candidate predictor
+Cortisol,Cortisol,continuous,"LC-MS/MS assay unit; confirm against final Table 1",candidate predictor
+Cortisone,Cortisone,continuous,"LC-MS/MS assay unit; confirm against final Table 1",selected predictor
+A18OHF,18-hydroxycortisol,continuous,"LC-MS/MS assay unit; confirm against final Table 1",selected predictor
+A18OXOF,18-oxocortisol,continuous,"LC-MS/MS assay unit; confirm against final Table 1",selected predictor
+DHEAS,Dehydroepiandrosterone sulfate,continuous,"study laboratory unit; confirm against final Table 1",candidate predictor
+Androstenedione,Androstenedione,continuous,"study laboratory unit; confirm against final Table 1",candidate predictor
+T,Testosterone,continuous,"study laboratory unit; confirm against final Table 1",selected predictor
+P,Progesterone,continuous,"study laboratory unit; confirm against final Table 1",candidate predictor
+E2,Estradiol,continuous,"study laboratory unit; confirm against final Table 1",candidate predictor
+LH,Luteinizing hormone,continuous,"study laboratory unit; confirm against final Table 1",candidate predictor
+FSH,Follicle-stimulating hormone,continuous,"study laboratory unit; confirm against final Table 1",candidate predictor
+PRL,Prolactin,continuous,"study laboratory unit; confirm against final Table 1",candidate predictor
+AngII,Angiotensin II,continuous,"study laboratory unit; confirm against final Table 1",candidate predictor
+Renin,Renin,continuous,"study laboratory unit; confirm against final Table 1",candidate predictor
+ACTH,Adrenocorticotropic hormone,continuous,"study laboratory unit; confirm against final Table 1",candidate predictor
+NMN,Normetanephrine,continuous,"study laboratory unit; confirm against final Table 1",candidate predictor
+MN,Metanephrine,continuous,"study laboratory unit; confirm against final Table 1",candidate predictor

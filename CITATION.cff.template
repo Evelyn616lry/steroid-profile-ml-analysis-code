@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the associated article."
+title: "Code accompanying: INSERT FULL MANUSCRIPT TITLE"
+type: software
+version: 1.0.0
+date-released: 2026-08-13
+authors:
+  - family-names: "INSERT FAMILY NAME"
+    given-names: "INSERT GIVEN NAME"
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+repository-code: "https://github.com/USERNAME/REPOSITORY"
+license: MIT
+preferred-citation:
+  type: article
+  title: "INSERT FULL MANUSCRIPT TITLE"
+  authors:
+    - family-names: "INSERT FAMILY NAME"
+      given-names: "INSERT GIVEN NAME"
+  journal: "INSERT JOURNAL NAME"
+  year: 2026
+  doi: "INSERT ARTICLE DOI WHEN AVAILABLE"
+
