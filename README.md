@@ -79,25 +79,12 @@ synthetic row exactly matches a source row.
 
 ## Code availability statement
 
-Suggested text for the manuscript after replacing `USERNAME` and
-`REPOSITORY`:
-
 > The R code used for data processing, model development, and model evaluation,
 > together with a synthetic example dataset for demonstrating the analysis
 > workflow, is publicly available at
-> https://github.com/USERNAME/REPOSITORY. The synthetic dataset contains no real
-> participant records and cannot reproduce the numerical results reported in
-> the manuscript.
-
-## Before public release
-
-1. Replace the manuscript-title and author placeholders in
-   `CITATION.cff.template`, then rename it to `CITATION.cff`.
-2. Confirm the assay units in `data/data_dictionary.csv` against the final
-   manuscript and Table 1.
-3. Replace the repository URL in this README.
-4. Create a GitHub release such as `v1.0.0`; optionally archive that release in
-   Zenodo and add its DOI to the Code Availability statement.
+> https://github.com/Evelyn616lry/steroid-profile-ml-analysis-code. The synthetic
+> dataset contains no real participant records and cannot reproduce the numerical
+> results reported in the manuscript.
 
 ## License
 
