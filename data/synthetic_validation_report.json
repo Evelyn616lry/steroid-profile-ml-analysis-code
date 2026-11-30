@@ -1,18 +1,22 @@
 {
-  "generator": "Gaussian copula with empirical marginal distributions",
-  "seed": 20260813,
-  "source_rows_used_for_estimation": 338,
-  "synthetic_rows": 200,
-  "columns": 30,
-  "exact_source_row_matches": 0,
-  "duplicate_synthetic_rows": 0,
-  "source_result_prevalence": 0.4852,
-  "synthetic_result_prevalence": 0.485,
-  "maximum_absolute_missing_rate_difference": 0.006,
-  "spearman_correlation_mae": 0.0653,
-  "notice": "Synthetic data are for code execution only and are not suitable for clinical inference or reproduction of manuscript estimates.",
-  "excluded_columns": [
-    "AVS",
-    "KCNJ5"
-  ]
+  "seed": 20261130,
+  "generator": "Independent artificial log-normal latent-factor simulation",
+  "real_participant_input_files": [],
+  "rows": 338,
+  "development_rows": 280,
+  "training_demo_rows": 196,
+  "validation_demo_rows": 84,
+  "prospective_rows": 58,
+  "candidate_predictors": 29,
+  "selected_predictors": [
+    "A18OHB",
+    "A18OH11DOX",
+    "Cortisone",
+    "A18OHF",
+    "A18OXOF",
+    "Androstenedione",
+    "T"
+  ],
+  "missing_candidate_cells": 172,
+  "prospective_missing_candidate_cells": 0
 }

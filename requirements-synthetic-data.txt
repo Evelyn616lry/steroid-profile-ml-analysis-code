@@ -1,2 +1,1 @@
-numpy
-pandas
+# The synthetic data generator uses the Python standard library.

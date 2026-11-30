@@ -1,30 +1,32 @@
-# Synthetic demonstration data
+# Synthetic example cohorts
 
-`synthetic_sample_data.csv` contains 200 fully synthetic observations and the
-same 30-column schema expected by `scripts/run_analysis.R`. KCNJ5 and AVS are
-not included because they are not predictors in the supplied model workflow.
+`synthetic_sample_data.csv` contains 338 independent artificial records, with
+demonstration cohort labels of Training (196), Validation (84), and
+Prospective (58). The development and prospective files contain the
+corresponding 280 and 58 rows for examining the full study input schema.
 
-The file was generated locally from summary structure learned from a restricted
-338-row clinical table. A Gaussian copula was used to approximate dependence
-between variables, and new values were obtained through interpolated empirical
-marginal distributions. Observed missingness patterns were sampled conditional
-on the binary outcome. Extreme empirical tails were truncated at the 1st and
-99th percentiles.
+The generator uses an independent random seed, log-normal latent factors,
+and illustrative laboratory scales. It consumes no participant data.
+The example includes 29 candidate predictors, KCNJ5 and AVS subgroup fields,
+and the seven steroid model inputs including androstenedione.
 
-Privacy and quality checks for this release:
+Nineteen development records have nine missing measurements together and
+one further record has missing testosterone. The 172 missing cells illustrate
+grouped missingness. All prospective candidate measurements are complete.
+The affected variables and artificial rows are generated for this example.
 
-- exact matches to complete source rows: 0;
-- duplicate synthetic rows: 0;
-- source outcome prevalence: 0.4852;
-- synthetic outcome prevalence: 0.4850;
-- maximum absolute difference in column missingness rate: 0.0060;
-- mean absolute error between pairwise Spearman correlations: 0.0653.
+Result is a binary stand-in for the joint PASO outcome of complete clinical
+and complete biochemical success. The demonstration cohort labels are
+fixed for the quick example. The original development workflow computes
+its own exact seed-52 stratified 196/84 split from the supplied development
+table and checks any user-supplied split against that rule.
 
-These checks reduce disclosure risk but do not make the synthetic table a
-scientific substitute for the original cohort. Results obtained from it are
-demonstrations only. The restricted source CSV must never be added to this
-repository.
+The quick demonstration fits a complete-case logistic model on the seven
+log-transformed steroids. Reproducing manuscript estimates requires the
+authorized study inputs and matching frozen model artifacts.
 
-`synthetic_validation_report.json` contains the machine-readable validation
-summary. `data_dictionary.csv` defines all fields. Assay units marked for
-confirmation must be reconciled against the final manuscript before release.
+Regenerate all three CSVs and the generation report with
+
+```bash
+python scripts/generate_synthetic_sample.py
+```

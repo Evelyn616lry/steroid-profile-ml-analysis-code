@@ -1,92 +1,81 @@
-# Steroid-profile machine-learning analysis in primary aldosteronism
+# Steroid profile machine learning in primary aldosteronism
 
-This repository contains the R code used to demonstrate data preprocessing,
-hyperparameter tuning, model development, and evaluation for eight binary
-classification algorithms. The workflow uses six predictors:
-18-hydroxycortisol, 18-hydroxycorticosterone, cortisone,
-18-hydroxy-11-deoxycorticosterone, 18-oxocortisol, and testosterone.
+Analysis code for predicting complete clinical and biochemical success
+according to PASO criteria after unilateral adrenalectomy at Ruijin
+Hospital. The model uses seven preoperative steroids, including
+androstenedione, with development and internal validation cohorts of
+196 and 84 patients and a same-center prospective cohort of 58 patients.
 
-> **Important:** The included CSV is fully synthetic. It is intended to show
-> the expected data structure and allow the code to run. It contains no real
-> participant records and must not be used for clinical inference or to
-> reproduce the numerical results in the associated manuscript.
+This release collects the supplied study source scripts for preprocessing,
+29-candidate feature selection, model development, validation, subgroup
+analyses, SHAP explanations, partial dependence, bootstrap uncertainty,
+applicability assessment, and missing-data sensitivity analyses.
+`analysis/source_inventory.csv` records source provenance and checksums.
 
-## Repository structure
+## Algorithms
 
-```text
-.
-├── README.md
-├── LICENSE
-├── CITATION.cff.template
-├── data/
-│   ├── README.md
-│   ├── data_dictionary.csv
-│   ├── synthetic_sample_data.csv
-│   └── synthetic_validation_report.json
-├── scripts/
-│   ├── install_packages.R
-│   ├── validate_data.R
-│   ├── smoke_test.R
-│   ├── run_analysis.R
-│   ├── record_session_info.R
-│   └── generate_synthetic_sample.py
-├── outputs/
-└── sessionInfo.txt
-```
+The actual development script ran 18 algorithms. The manuscript presents
+TabPFN, SVM, LR, LASSO, NNet, XGBoost, TabM, ElasticNet, GAM, RF, EBM,
+NaiveBayes, LightGBM, CatBoost, KNN, AdaBoost, and DT. GaussianProcess
+remains in the original extension. The presentation export uses the
+inclusion flags in `config/manuscript_algorithms.csv` to select the 17
+manuscript algorithms from the saved results.
 
-## Requirements
+## Quick example
 
-- R 4.5 or a compatible recent release
-- The R packages listed in `scripts/install_packages.R`
-- Python 3 with NumPy and Pandas only if the synthetic dataset needs to be
-  regenerated from an authorized local copy of the restricted source data
+The artificial example contains all 29 candidate predictors, the seven
+final steroid inputs, and the AVS and KCNJ5 subgroup fields. It is generated
+from an independent seed without participant inputs. The prospective
+example has complete measurements. See `data/README.md` for its schema
+and generation details.
 
-## Run the demonstration
-
-From the repository root:
+With Python 3 and R installed, run from the repository root
 
 ```bash
-Rscript scripts/install_packages.R
+python scripts/generate_synthetic_sample.py
+Rscript scripts/check_source.R
 Rscript scripts/validate_data.R
-Rscript scripts/smoke_test.R
-Rscript scripts/run_analysis.R
+Rscript scripts/run_analysis.R --demo
 ```
 
-The smoke test checks the no-leakage split, training-only imputation, and a
-simple model fit. The full repeated cross-validation workflow performs many
-model fits and can take a substantial amount of time. Results are written to
-`outputs/`. No absolute local file paths are required.
+The quick example uses a complete-case logistic model and writes its
+artificial prospective probabilities to `outputs/demo/`. The original
+TabPFN analysis and 18-model comparison have their own study entry points.
 
-## Reproducibility
+## Study workflow
 
-Random seeds are fixed in the analysis. The supplied `sessionInfo.txt` records
-the environment used to validate this release. The workflow performs the
-training/test split before imputation, and imputation is refitted within each
-cross-validation training fold to reduce information leakage.
+The original study scripts are in `analysis/`. Install R dependencies with
+`Rscript scripts/install_packages.R` and configure the matching Python
+environment using `environment/requirements-study.txt`. Copy
+`config/study.example.R` to `config/study.local.R` and provide authorized
+local input and artifact paths. Then run individual stages
 
-## Data availability
+```bash
+Rscript scripts/run_analysis.R --stage development --config config/study.local.R
+Rscript scripts/run_analysis.R --stage sensitivity --config config/study.local.R
+Rscript scripts/run_analysis.R --stage manuscript-export --config config/study.local.R
+```
 
-The original participant-level data are not included because they are subject
-to privacy, ethics, and data-use restrictions. Requests for access should be
-directed to the corresponding author and remain subject to institutional
-approval and applicable data-use agreements.
+The full dependency order, stage names, original option interfaces, and
+validation scope are described in [the reproduction guide](docs/reproducibility.md).
 
-The synthetic dataset was generated with a Gaussian copula and empirical
-marginal distributions. Its schema, broad marginal distributions, correlation
-structure, and missingness patterns resemble the restricted table, but every
-row is newly generated. The included quality report confirms that no complete
-synthetic row exactly matches a source row.
+## Data and code availability
 
-## Code availability statement
+The clinical and steroid datasets are available from the corresponding
+author subject to the institutional data-use approval described in the
+manuscript. Reproducing its numerical estimates requires the authorized
+study data and matching frozen artifacts. The included artificial data
+support inspection of the expected schema and a short executable example.
 
-> The R code used for data processing, model development, and model evaluation,
-> together with a synthetic example dataset for demonstrating the analysis
-> workflow, is publicly available at
-> https://github.com/Evelyn616lry/steroid-profile-ml-analysis-code. The synthetic
-> dataset contains no real participant records and cannot reproduce the numerical
-> results reported in the manuscript.
+All code for data preprocessing, feature selection, model development,
+validation, and sensitivity analyses, together with a synthetic example
+dataset, is publicly available at
+https://github.com/Evelyn616lry/steroid-profile-ml-analysis-code.
+
+The study web calculator is available at https://pa-clinical-outcome.top.
 
 ## License
 
-The analysis code is released under the MIT License. The synthetic data are
-provided for demonstration and methodological review only.
+The analysis code is released under the existing MIT License. TabPFN and
+other dependencies retain their respective licenses and checkpoint access
+conditions.

@@ -1,0 +1,27 @@
+name: Source and synthetic example checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.2'
+          use-public-rspm: true
+      - name: Generate independent synthetic cohorts
+        run: python scripts/generate_synthetic_sample.py
+      - name: Verify R syntax and the manuscript algorithm list
+        run: Rscript scripts/check_source.R
+      - name: Validate the synthetic schema
+        run: Rscript scripts/validate_data.R
+      - name: Exercise the seven-steroid demonstration
+        run: Rscript scripts/run_analysis.R --demo

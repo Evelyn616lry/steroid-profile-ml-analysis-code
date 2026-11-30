@@ -11,7 +11,10 @@ repo_dir <- normalizePath(file.path(resolve_script_dir(), ".."), mustWork = TRUE
 packages <- c(
   "caret", "pROC", "dplyr", "tidyr", "ggplot2", "rpart", "ranger",
   "xgboost", "lightgbm", "kknn", "e1071", "nnet", "DescTools", "rmda",
-  "ipred", "patchwork"
+  "ipred", "patchwork", "glmnet", "GA", "Boruta", "mgcv", "reticulate",
+  "jsonlite", "flextable", "officer", "mice", "missRanger", "RANN", "car",
+  "detectseparation", "ggridges", "VennDiagram", "ggrepel", "readxl",
+  "plotly", "htmlwidgets"
 )
 
 lines <- c(
@@ -27,6 +30,9 @@ lines <- c(
   }, character(1))
 )
 
-writeLines(lines, file.path(repo_dir, "sessionInfo.txt"), useBytes = TRUE)
-cat("Wrote", file.path(repo_dir, "sessionInfo.txt"), "\n")
+output_dir <- file.path(repo_dir, "outputs", "environment")
+dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
+writeLines(lines, file.path(output_dir, "sessionInfo.txt"), useBytes = TRUE)
+cat("Wrote", file.path(output_dir, "sessionInfo.txt"), "\n")
+
 

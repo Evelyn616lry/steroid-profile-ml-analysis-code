@@ -1,18 +1,25 @@
-.DS_Store
 .Rhistory
 .RData
 .Ruserdata
 .Rproj.user/
-node_modules/
+.DS_Store
 __pycache__/
 *.pyc
-
-# Restricted or original participant-level data must never be committed.
-Data_original.csv
-data/raw/
-data/*original*
-data/*restricted*
-
-# Generated analysis results can be large and are reproducible from the code.
+.venv/
+.env
+.env.*
+config/study.local.R
+data/private/
+models/
+*.rds
+*.RDS
+*.rda
+*.RData
+*.joblib
+*.pkl
+*.pickle
+*.safetensors
+*.ckpt
+*.cbm
 outputs/*
 !outputs/.gitkeep
